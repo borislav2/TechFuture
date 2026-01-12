@@ -1,0 +1,36 @@
+﻿@model TechFuture.Models.Article
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";  // Explicit layout;
+}
+@{
+    ViewData["Title"] = "Изтриване";
+}
+
+<div class="container py-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="h5">Потвърждение за изтриване</h2>
+            <p class="text-muted">Сигурни ли сте, че искате да изтриете тази статия?</p>
+
+            <dl class="row">
+                <dt class="col-sm-2">Заглавие</dt>
+                <dd class="col-sm-10">@Model?.Title</dd>
+
+                <dt class="col-sm-2">Категория</dt>
+                <dd class="col-sm-10">@Model?.Category?.Name ?? "<em>Няма</em>"</dd>
+
+                <dt class="col-sm-2">Автор</dt>
+                <dd class="col-sm-10">@Model?.Author?.Nickname ?? "<em>Няма</em>"</dd>
+
+                <dt class="col-sm-2">Създадена на</dt>
+                <dd class="col-sm-10">@Model?.CreatedOn.ToString("dd MMM yyyy")</dd>
+            </dl>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">Изтрий</button>
+                <a asp-action="Index" class="btn btn-link">Откажи</a>
+            </form>
+        </div>
+    </div>
+</div>

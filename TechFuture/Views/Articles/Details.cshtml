@@ -1,0 +1,50 @@
+﻿@model TechFuture.Models.Article
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";  // Explicit layout;
+}
+@{
+    ViewData["Title"] = "Детайли";
+}
+
+<div class="container py-4">
+    <div class="card mb-4 shadow-sm">
+        <div class="row g-0">
+            <div class="col-md-4 d-none d-md-block">
+                <img src="https://source.unsplash.com/800x600/?technology,computer&sig=@Model?.Id" class="img-fluid h-100 w-100 object-fit-cover rounded-start" alt="@Model?.Title" />
+            </div>
+            <div class="col">
+                <div class="card-body">
+                    <h1 class="card-title display-6">@Model?.Title</h1>
+                    <div class="mb-3">
+                        @if (!string.IsNullOrEmpty(Model?.Category?.Name))
+                        {
+                            <span class="badge bg-secondary me-2">@Model.Category.Name</span>
+                        }
+                        @if (!string.IsNullOrEmpty(Model?.Author?.Nickname))
+                        {
+                            <small class="text-muted me-2">by @Model.Author.Nickname</small>
+                        }
+                        <small class="text-muted">@Model?.CreatedOn.ToString("dd MMM yyyy")</small>
+                    </div>
+
+                    <div class="lead mb-4 text-break">
+                        @if (!string.IsNullOrEmpty(Model?.Content))
+                        {
+                            @Html.Raw(Html.Encode(Model.Content).Replace("\n", "<br />"))
+                        }
+                        else
+                        {
+                            <em class="text-muted">Няма съдържание за тази статия.</em>
+                        }
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-outline-secondary">Редактирай</a>
+                        <a asp-action="Delete" asp-route-id="@Model?.Id" class="btn btn-outline-danger">Изтрий</a>
+                        <a asp-action="Index" class="btn btn-link">Назад към списъка</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
